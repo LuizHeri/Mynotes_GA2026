@@ -2628,7 +2628,13 @@ $\varphi: X\subset k^m\to Y\subset k^n$ is a morphism of locally closed subsets,
 Let $v\in T_xX$, and define $d\varphi_x(v)$ by the equality $\varphi(x+\epsilon v)=\varphi(x)+\epsilon d\varphi_x(v)$. 
 Then $\callO(Y)\ni g\mapsto g(\varphi(x)+\epsilon d\varphi_x(v))$ is a $k$-algebra morphism. This follows because of the observation:
 $g(\varphi(x)+\epsilon d\varphi_x(v))=\varphi^*(g)(x+\epsilon v), \varphi^*(g)\in\callO(X)$. Therefore 
-we get a map $d\varphi_x: T_xX\to T_{\varphi(x)}Y: v\mapsto d\varphi_x(v)$.
+we get a map $d\varphi_x: T_xX\to T_{\varphi(x)}Y: v\mapsto d\varphi_x(v)$.\par 
+
+
+Observe that the calculation $\varphi(x+\epsilon v)$ makes sense, because since $X$ is a locally closed subset of 
+$k^m$, the coordinates $Y_i \circ \varphi = \varphi_i,\; (i=1,\dots, n)$ are elements of $\callO_X(X)$. But, by definition 
+these elements are restrictions of rational functions of $k^m$ to $X$.
+
 \begin{example}
 In the previous example we had $f = (\tfrac{f_1}{g},\dots,\tfrac{f_n}{g}):X=D(g)\subset k^m \rightarrow k^n$. 
 Then we calculate directly 
