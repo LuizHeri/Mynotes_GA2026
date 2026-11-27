@@ -3100,17 +3100,33 @@ so it's zero in $A_*(X)$.\qed
 
 \begin{example}
     A calculation: Let $X=\bbP^n$, $F\in k[X_0,\dots, X_n]_d^h$ be irreducible and $L\in (k^{n+1})^*$. Then 
-    $[\text{div}(F/L^d)]=V(F) - d V(L)\in\Div(X)$. We have $F/L^d\in K^*(X)$, but we can write 
+    $[\text{div}(F/L^d)]=[V_p(F)] - d [V_p(L)]\in\Div(X)$. We have $F/L^d\in K^*(X)$, but we can write 
     \begin{equation}
         (X, F/L^d)\sim ((D_+(L), F/L^d), (D_+(F), 1/ (L^d/F)))
     \end{equation}
     where $F/L^d\in\callO(D_+(L)), L^d/F\in\callO(D_+(F))$. So, the support of 
     $[\text{div}(F/L^d)]$ is in the set $\{\overline{V(F/L^d)\cap D_+(L)},\overline{V(L^d/F)\cap D_+(F)}\}=\{V(F),V(L)\}$.
-    Furthermore, if $Z=V(F)$, then $(F/L^d)\callO_{X,Z}=\fr{m}_{X,Z}$, so $v(F/L^d)=1$. Also, if 
-    $Z=V(L)$, then $L^d/F \in\fr{m}_{X,Z}^d-\fr{m}_{X,Z}^{d+1}$ and $v(L^d/F) = d$. Therefore 
+    Furthermore, if $U\cong k^n$ is an open affine such that $U\cap V_p(F) = V_a(F|_U)\neq\varnothing$, then 
     \begin{equation}
-        [\text{div}(F/L^d)]=V(F) - d V(L).
+        \callO_{X,V_p(F)}\cong \callO_{U,V_a(F|_U)},\; \fr{m}_{U,V_a(F|_U)} = (F|_U)\callO_{U,V_a(F|_U)}.
+    \end{equation} 
+    This proves that $\fr{m}_{X,V_p(F)}=F\callO_{X,V_p(F)}$.
+    Now, since $F\neq L$, we have $L|_{V_p(F)}\not\equiv 0$, otherwise we would have $V_p(L)\subset V_p(F)$ and 
+    $L^e|F$ for some $e\geq1$, which can not happen. Then we see that $L\in \callO_{X,V_p(F)}^*$ and 
+    \begin{equation}
+        \ell(\frac{\callO_{X,V_p(F)}}{(F/L^d)}) = \ell(\frac{\callO_{X,V_p(F)}}{(F)})
+        =\ell(\frac{\callO_{X,V_p(F)}}{\fr{m}_{X,V_p(F)}}) = 1.
     \end{equation}
+    We also have 
+    \begin{equation}
+        \ord_{V(L)}(D_+(F),1/(L^d/F)) = \ell(\frac{\callO_{X,V_p(F)}}{(1)}) - \ell(\frac{\callO_{X,V_p(F)}}{(L^d/F)})=
+        - \ell(\frac{\callO_{X,V_p(F)}}{(L^d/F)}).
+    \end{equation}
+    We also see that $F\in\callO_{X,V(L)}^*$ and $(L)=\fr{m}_{X,V_p(L)}$. So 
+    \begin{equation}
+        \ell(\frac{\callO_{X,V_p(F)}}{(L^d/F)}) = \ell(\frac{\callO_{X,V_p(F)}}{\fr{m}_{X,V_p(L)^d}})=d
+    \end{equation}
+    and we are done.
 \end{example}
 
 \begin{dang}
