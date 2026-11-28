@@ -528,4 +528,266 @@ $\bbF$.
 
 \section{Notes from Springer}
 From now on, we will follow the book~(\cite{springer1998linear}).
- 
+
+\subsection{Differentials}
+Let $A$ be a $R$-algebra, and $m:A\otimes_R A\to A$ be the multiplication map. Let 
+$I=\Ker(m)$, it's clear that $\langle a\otimes1-1\otimes a:a\in A\rangle \subset I$. We claim that the other inclusion 
+houlds. In fact, if $x=\sum_i a_i\otimes b_i\in I$, then $\sum_i a_ib_i = 0$ by definition and 
+\begin{equation}
+    x = \sum_i (1\otimes b_i)\cdot (a_i\otimes 1 - 1\otimes b_i) \in I.
+\end{equation}
+\begin{dang}
+    \begin{definition}
+        (Module of differentials). Let $A$ be a $R-$algebra and $I=\Ker(m)$, where 
+        $m:A\otimes_R A\to A$ be the kernel of the multiplication map. Then we define the module 
+        of differentials 
+        \begin{equation}
+            \Omega_{A|R} = I/I^2.
+        \end{equation}
+    We also write $da = (a\otimes 1 - 1\otimes a) + I^2\in\Omega_{A,R}$.
+    \end{definition}
+\end{dang}
+
+
+We see that $d:A\to \Omega_{A|R}$ is a $R-$derivation. In fact, we have
+\begin{equation}
+    \begin{split}
+        d(ab) &= ab\otimes 1 -  1\otimes ab\mod I^2 \\
+        &=ab\otimes 1 - a\otimes b +a\otimes b -1\otimes ab\mod I^2 \\
+        &=a\otimes 1(b\otimes 1-1\otimes b) + 1\otimes b (a\otimes 1 - 1\otimes a)\mod I^2\\
+        &= a\cdot db + b\cdot da.
+    \end{split}
+\end{equation}
+We emphasize $A-$module structure on $\Omega_{A|R}$ is given by 
+$a\cdot (x\mod I^2) = (a\otimes 1)\cdot (x\mod I^2) = (1\otimes a)\cdot (x\mod I^2),\; x\in I$, because 
+$(a\otimes 1 - 1\otimes a)\cdot x\in I^2$. By the description of the kernel $I$, we see that a general element 
+of $\Omega_{A|R}$ has the form $\sum_i a_i\cdot db_i$ for $a_i,b_i\in A$.
+
+\begin{dang}
+    \begin{theorem}
+        Let $M$ be a $A$-module. Then we have a bijection 
+        \begin{equation}
+            \phi: \Hom_A(\Omega_{A|R},M)\to \Der_R(A,M):\varphi\mapsto \varphi\circ d.
+        \end{equation}
+    \end{theorem}
+\end{dang}
+Proof: We construct an inverse for this map. Let $D\in\Der_R(A,M)$ and let 
+$\psi(a\otimes b)=b\cdot Da$, it's a $R-$module morphism $A\otimes A\to M$. We also see that 
+\begin{equation}
+    \psi((a\otimes b)\cdot(c\otimes d)) = m(a\otimes b)\psi(c\otimes d)+m(c\otimes d)\psi(a\otimes b)
+\end{equation}
+so $\psi(I^2)=0$. Then $\psi$ descends to a $R-$module morphism $\varphi:\Omega_{A|R}\to M$. It's a 
+$A-$module morphism. In fact 
+\begin{equation}
+    \begin{split}
+        \varphi(a\cdot db) &= \varphi(ab\otimes 1 - a\otimes b + I^2)\\
+        &=D(ab) - b\cdot Da\\
+        &=a\cdot Db\\
+        &=a\cdot \varphi(db).
+    \end{split}
+\end{equation}
+Now it's clear that $\varphi(da)=Da$, so $\phi(\varphi)=D$.\qed 
+
+If $\phi:A\to B$ and $M$ is a $B-$module morphism, we have two induced module morphisms 
+\begin{equation}
+    \phi^0:\Omega_{A|R}\to \Omega_{B|R}: d_A(a)\mapsto d_B (\phi(a))
+\end{equation}
+and 
+\begin{equation}
+    \phi_0:\Der_R(B,M)\to \Der(A,M_\phi): D\mapsto D\circ \phi
+\end{equation}
+where $M_\phi = M$ as sets with $A$-action $a\cdot m = \varphi(a)m$. Then we have a commutative diagram 
+\begin{center}
+    \begin{tikzcd}
+       \Hom_B(\Omega_{B|R},M)\arrow[r,"\cong_\phi"]\arrow[d,"-\circ \phi^0"] & \Der_R(B,M)\arrow[d,"\phi_0"] \\ 
+       \Hom_A(\Omega_{A|R},M)\arrow[r,"\cong_\phi"] & \Der_R(A,M_\phi)
+    \end{tikzcd}
+\end{center}
+In fact, we have 
+\begin{equation}
+    \varphi\circ\phi^0\circ d_A =\varphi\circ d_B\circ \phi  =  \varphi\circ d_B\circ\phi.
+\end{equation}
+Now, from the previous theorem, we see that $\Omega_A$ satisfies the following universal property:
+\begin{center}
+    \begin{tikzcd}
+        A\arrow[r,"d"]\arrow[rd,swap,"D"] & \Omega_A\arrow[d,"\exists\;!\varphi"]\\
+        & M
+    \end{tikzcd}
+\end{center}
+\begin{dang}
+    \begin{lemma}
+        Let $A=k[T_1,\dots, T_m]/(f_1,\dots, f_n)$. Then we have an $A-$module isomorphism 
+        \begin{equation}
+            A^m/ K \rightarrow \Omega_{A|k}: e_i\mod K\mapsto Dt_i 
+        \end{equation}
+        where $K=\langle \sum_{i=1}^m (D_i f_j(t))e_i: 1\leq j\leq n\rangle$, and $t_i$ is the image 
+        of $T_i$ in $A$.
+    \end{lemma}
+\end{dang}
+Proof: We will prove that the pair $(A^m/K, d)$, where $d(\overline{f})=\sum_{i=1}^m (\overline{D_i f}) e_i\mod K$
+satisfies the universal property for the modules of differentials of $A$ over $k$. Let $D\in\Der_k(A,M)$ and define 
+\begin{equation}
+    \varphi:A^m/K\to M:\sum_i \overline{f}_i e_i\mod K\mapsto \sum_i\overline{f}_i\cdot Dt_i.
+\end{equation}
+This is well defined because $\sum_i (\overline{D_i f_j})\cdot Dt_i = D(\overline{f_j})=0$.
+We need to verify that $\varphi$ is an unique $A-$module morphism satisfying $\varphi\circ d = D$. It's clear that 
+it's an $A-$module mmorphism. For uniqueness we observe that $dt_i = e_i$, so $A^m/K=Adt_1+\cdots+Adt_m$. \qed
+\begin{example}
+    If $A=R[T_1,\dots, T_m]$, then $K=0$ and $A^m\to \Omega_{A|R}:r_i\mapsto dT_i$ has 0 kernel, so 
+    $\Omega_{A|R}$ is free
+\end{example}
+\begin{example}
+    If $A=k[X]/(f)$, then $A\to \Omega_{A|k}$ has kernel $K=\langle \overline{\tfrac{df}{dx}}\cdot 1\rangle$. 
+    In particular, we see that $\Omega_{A|k}=0$ if and only if $K=A$. This means that there exists 
+    $g\in k[X]$ such that $g\tfrac{df}{dx}-1\in (f)\iff \gcd(f,f^\prime)=1$. So 
+    $\Omega_{A|k}=0$ if and only if $f$ is separable.
+\end{example}
+
+\subsection{Lie algebra of an algebraic group}
+In this section, fix a linear algebraic group $G$.
+\begin{notation}
+    In this subsection we will write $\phi(g)=L_g^*,  \rho(g)=R_{g}^*, \Int(g) = c_g^*$, where 
+    $c_g = L_g\circ R_{g^{-1}}$.
+\end{notation}
+Let $A=k[G]$, and $F=\sum_i f_i\otimes g_i\in A\otimes A\cong k[G\times G]$. Then we see that 
+$(mF)(x)=\sum_i (f_ig_i)(x)=\sum_i f_i\otimes g_i (x,x)=F(x,x)$, so 
+\begin{equation}
+    I = \Ker(m)=\{F\in A\otimes A: F(x,x)=0\}.
+\end{equation}
+Then we see that $I$ (and thus $I^2$) is invariant by $\lambda(g)\otimes \lambda(g)$ and $\rho(g)\otimes \rho(g)$.
+
+\begin{notation}
+ Here we will write $T_eG = \Der_k(A,k_e)$ and $T_e^*G = \Hom_k(T_eG,k)$.
+\end{notation}
+Let $f\in A$, then we write $\delta(f)=f-f(e)+\fr{m}_e^2\in \fr{m}_e/\fr{m}_e^2$. This element, defines 
+a linear map $T_eG\to k$ by $\delta(f)X = Xf$ (remember that $X$ descends to a linear map on $\fr{m}_e/\fr{m}_e^2$ 
+because of the Leibniz rule). So we have a linear map $\delta: A\to T_e^*G$.
+
+\begin{dang}
+    \begin{proposition}
+        We have an isomorphism of $A$-modules 
+        \begin{equation}
+            \Phi:\Omega_G\to k[G]\otimes_k T_e^*G.
+        \end{equation}
+        This isomorphism satisfies the relations 
+
+        \begin{equation}
+    \left\{\begin{aligned}
+        & \Phi\circ\lambda(x)\otimes \lambda(x)  = \lambda(x)\otimes \mathds{1} \circ \Phi \\
+        &\Phi\circ \rho(x)\otimes\rho(x) = \rho(x)\otimes\Ad(x)^* \circ \Phi
+    \end{aligned}\right.
+\end{equation}
+and 
+\begin{equation}
+    \Phi(df) = -\sum_i f_i\otimes \delta(g_i)
+\end{equation}
+where $\mu^*(f)= \sum_i f_i\otimes g_i$.
+    \end{proposition}
+\end{dang}
+Proof: Define $\psi=(\mathds{1}_G,\mu)^*:A\otimes A\to A\otimes A$. So we see that 
+$\psi F(x,y)= F(x,xy)$ and $F\in I\iff \psi F(x,e)= F(x,x)=0,\;\forall x\in G$. Therefore 
+\begin{equation}
+    \psi I = \{F\in A\otimes A: F(x,e) = 0,\;\forall x\in G\} = I(G\times \{e\})=A\otimes \fr{m}_e.
+\end{equation}
+Then $\psi$ descends to a bijection 
+\begin{equation}
+    \Phi:\Omega_G\to \frac{A\otimes \fr{m}_e}{A\otimes\fr{m}_e^2}\cong A\otimes \fr{m}_e/\fr{m}_e^2.
+\end{equation}
+The last isomorphism comes from the exact sequence $0\to\fr{m}_e^2\to \fr{m}_e\to \fr{m}_e/\fr{m}_e^2\to 0$, and then 
+tensoring it with $A$. Then we verify the formulas 
+\begin{equation}
+    \left\{\begin{aligned}
+        & \psi\circ\lambda(x)\otimes \lambda(x)  = \lambda(x)\otimes \mathds{1} \circ \psi \\
+        &\psi\circ \rho(x)\otimes\rho(x) = \rho(x)\otimes\Int(x) \circ \psi
+    \end{aligned}\right.
+\end{equation}
+Now we need to verify that $\Int(x)=\Ad(x)^*$ on $\fr{m}_e/\fr{m}_e^2$. We observe that we have by definition 
+\begin{equation}
+    \Ad_x(X) = d(c_x)_e(X) = X\circ c_x^* = X\circ \Int(x).
+\end{equation}
+Now if $f\in A$, we see that 
+\begin{equation}
+    \begin{split}
+      \Int(x)\delta(f)X&=  \delta(\Int(x)f)(X)\\
+       &= X(\Int(x)f)\\
+        &=\delta(f)(X\circ\Int(x))\\
+        &=\delta(f)(\Ad_x(X))\\
+        &=\Ad(x)^*(\delta(f))X.
+    \end{split}
+\end{equation}
+For the second relation, we observe that 
+\begin{equation}
+    \psi(f\otimes 1)(x,y)=(f\otimes 1)(x,y),\; \psi(1\otimes f)(x,y)=\mu^*f(x,y).
+\end{equation}
+Therefore 
+\begin{equation}
+    \begin{split}
+        \Phi(f\otimes 1 - 1\otimes f) &= 
+       \psi(f\otimes 1 - 1\otimes f) + A\otimes \fr{m}_e^2\\
+ &= f\otimes 1 - \sum_i f_i\otimes g_i + A\otimes \fr{m}_e^2\\
+ &= \sum_i f_i\otimes (g_i(e)-g_i) +A\otimes \fr{m}_e^2\\
+ &= -\sum_i f_i\otimes \delta(g_i).
+    \end{split}
+\end{equation}
+\qed
+
+\begin{dang}
+    \begin{definition}
+        Let $\callD_G=\Der_k(A,A)$ and define 
+        \begin{equation}
+            L(G) = \{D\in \callD_G: \lambda(x)\circ D = D\circ \lambda(x),\;\forall x\in G\}.
+        \end{equation}
+        We call $L(G)$ the Lie algebra of $G$.
+    \end{definition}
+\end{dang}
+
+Now, recall the following chain of bijections
+\begin{center}
+    \begin{tikzcd}
+       A\otimes T_eG\arrow[d,"\cong"]\arrow[ddd,swap,bend right= 80,"\Psi^{-1}"] & h\otimes X\arrow[d,mapsto]\\
+       \Hom_A(A\otimes T_e^*G, A)\arrow[d,"-\circ\Phi"] &{[}g\otimes u \mapsto u(X)hg{]}\arrow[d,mapsto]\\
+       \Hom_A(\Omega_G,A)\arrow[d,"-\circ d"] &{[}df\mapsto - \sum_if_i\otimes g_i\mapsto -\sum_i (Xg_i)hf_i  {]}\arrow[d,mapsto]\\
+       \Der_k(A,A) & {[}f\mapsto -\sum_i X(g_i) hf_i {]}
+    \end{tikzcd}
+\end{center}
+So we have a bijection 
+\begin{equation}
+    \Psi^{-1}:A\otimes T_eG \to \callD_G: h\otimes X\mapsto [f\mapsto -\sum_i X(g_i)hf_i].
+\end{equation}
+If we regard $A\otimes T_eG$ as a $A-$module, then we imediately see that 
+$\Psi^{-1}$ is a $A-$module morphism. In particular, we have 
+\begin{equation}
+    \Psi^{-1}(1\otimes X)(f) = -\sum_i (Xg_i)f_i.
+\end{equation}
+
+\begin{notation}
+    If $D\in\callD_G$, we will write $\lambda(x)D= \lambda(x)\circ D\circ \lambda(x)^{-1}$.
+\end{notation}
+
+We have some identities: 
+\begin{equation}
+    \begin{split}
+        \lambda(x)\circ \Psi^{-1}(h\otimes X)\circ \lambda(x)^{-1}(f)&=
+        \lambda(x)\circ \Psi^{-1}(h\otimes X)(L_{x^{-1}}^*f)\\
+        &=\lambda(x)(-\sum_i X(g_i)h L_{x^{-1}}^*f_i)\\
+        &=-\sum_i X(g_i)L_x^*(h)f_i\\
+        &=\Psi^{-1}(\lambda(x)h\otimes X)(f).
+    \end{split} 
+\end{equation}
+So 
+\begin{equation}
+    \Psi \circ\lambda(x)\circ \Psi^{-1} = \lambda(x)\otimes \mathds{1}.
+\end{equation}
+For the second identity, we remark the formula $\rho(x)f= \sum_i (\rho(x)f_i)\otimes (\Int(x)^{-1}g_i)$. Then we see that 
+\begin{equation}
+    \begin{split}
+        \rho(x)\circ\Psi^{-1}(h\otimes X)\circ \rho(x)^{-1}(f)&=
+        \rho(x)\circ \Psi^{-1}(h\otimes X)(\sum_i \rho(x)^{-1}f_i\otimes \Int(x)g_i)\\
+        &=\rho(x)(-\sum_i X(\Int(x)g_i)h(\rho(x)^{-1}f_i))\\
+        &=-\sum_i (\Ad(x)g_i) (\rho(x)h)f_i\\
+        &=\Psi^{-1}\circ \Ad(x)\otimes \rho(x) (h\otimes X) (f).
+    \end{split}
+\end{equation}
+So we see that $\Psi\circ\rho(x)\circ\Psi^{-1} = \Ad(x)\otimes \rho(x)$.
+
+

@@ -43,3 +43,5 @@
 \contentsline {section}{\numberline {2.3}Basic definitions}{64}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Tangent Spaces}{70}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Notes from Springer}{74}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Differentials}{75}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Lie algebra of an algebraic group}{77}{subsection.2.5.2}%
