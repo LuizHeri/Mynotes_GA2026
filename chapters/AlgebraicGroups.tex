@@ -590,9 +590,15 @@ Now it's clear that $\varphi(da)=Da$, so $\phi(\varphi)=D$.\qed
 
 If $\phi:A\to B$ and $M$ is a $B-$module morphism, we have two induced module morphisms 
 \begin{equation}
-    \phi^0:\Omega_{A|R}\to \Omega_{B|R}: d_A(a)\mapsto d_B (\phi(a))
+    \phi^0:\Omega_{A|R}\to \Omega_{B|R}: d_A(a)\mapsto d_B (\phi(a)).
 \end{equation}
-and 
+In fact, $\phi$ induces an algebra morpshism $\phi^\prime:A\otimes A\to B\otimes B$. Now, if $I_A=\Ker(A\otimes A\to A)$ and 
+$x=\sum_ia_i\otimes b_i\in I_A$, then $\phi^\prime(x) = \sum_i\phi(a_i)\otimes\phi(b_i)\in I_B$. In fact, under the multiplication map  
+$\phi^\prime(x)\mapsto \phi(\sum_i a_ib_i)=0$. Furthermore, we have 
+\begin{equation}
+    \phi^\prime(ab\otimes 1- a\otimes b) = \phi(a)\phi(b)\otimes 1 - \phi(a)\otimes \phi(b)
+\end{equation}
+so $\phi^0(adb) = \phi(a)d\phi(b)$. We also have the induced map 
 \begin{equation}
     \phi_0:\Der_R(B,M)\to \Der(A,M_\phi): D\mapsto D\circ \phi
 \end{equation}
@@ -605,7 +611,7 @@ where $M_\phi = M$ as sets with $A$-action $a\cdot m = \varphi(a)m$. Then we hav
 \end{center}
 In fact, we have 
 \begin{equation}
-    \varphi\circ\phi^0\circ d_A =\varphi\circ d_B\circ \phi  =  \varphi\circ d_B\circ\phi.
+    \varphi\circ\phi^0\circ d_A =\varphi\circ d_B\circ \phi.
 \end{equation}
 Now, from the previous theorem, we see that $\Omega_A$ satisfies the following universal property:
 \begin{center}
@@ -631,7 +637,7 @@ satisfies the universal property for the modules of differentials of $A$ over $k
 \end{equation}
 This is well defined because $\sum_i (\overline{D_i f_j})\cdot Dt_i = D(\overline{f_j})=0$.
 We need to verify that $\varphi$ is an unique $A-$module morphism satisfying $\varphi\circ d = D$. It's clear that 
-it's an $A-$module mmorphism. For uniqueness we observe that $dt_i = e_i$, so $A^m/K=Adt_1+\cdots+Adt_m$. \qed
+it's an $A-$module morphism. For uniqueness we observe that $dt_i = e_i$, so $A^m/K=Adt_1+\cdots+Adt_m$. \qed
 \begin{example}
     If $A=R[T_1,\dots, T_m]$, then $K=0$ and $A^m\to \Omega_{A|R}:r_i\mapsto dT_i$ has 0 kernel, so 
     $\Omega_{A|R}$ is free
@@ -756,7 +762,7 @@ So we have a bijection
 \end{equation}
 If we regard $A\otimes T_eG$ as a $A-$module, then we imediately see that 
 $\Psi^{-1}$ is a $A-$module morphism. In particular, we have 
-\begin{equation}
+\begin{equation}\label{equation: left invariant derivations}
     \Psi^{-1}(1\otimes X)(f) = -\sum_i (Xg_i)f_i.
 \end{equation}
 
@@ -775,7 +781,7 @@ We have some identities:
     \end{split} 
 \end{equation}
 So 
-\begin{equation}
+\begin{equation}\label{equation: lambda invariance}
     \Psi \circ\lambda(x)\circ \Psi^{-1} = \lambda(x)\otimes \mathds{1}.
 \end{equation}
 For the second identity, we remark the formula $\rho(x)f= \sum_i (\rho(x)f_i)\otimes (\Int(x)^{-1}g_i)$. Then we see that 
@@ -788,6 +794,298 @@ For the second identity, we remark the formula $\rho(x)f= \sum_i (\rho(x)f_i)\ot
         &=\Psi^{-1}\circ \Ad(x)\otimes \rho(x) (h\otimes X) (f).
     \end{split}
 \end{equation}
-So we see that $\Psi\circ\rho(x)\circ\Psi^{-1} = \Ad(x)\otimes \rho(x)$.
+So we see that
+\begin{equation}\label{equation: rho invariance}
+    \Psi\circ\rho(x)\circ\Psi^{-1} = \Ad(x)\otimes \rho(x)
+\end{equation}
+\begin{dang}
+    \begin{lemma}\label{lemma: Ad is a rational representation}
+        The linear map $\alpha:\callD_G\to T_eG: D\mapsto [f\mapsto Df(e)]$ induces an isomorphism 
+        $\alpha|_{L(G)}:L(G)\to T_eG$. Furthermore, we have 
+        \begin{equation}
+            \alpha\circ \rho(x)\circ\alpha^{-1} = \Ad(x)\quad(*)
+        \end{equation}
+        so $\Ad$ is a rational representation of $G$ in $T_eG$.
+    \end{lemma}
+\end{dang}
+Proof: If $X\in T_eG$, we have $\Psi^{-1}(1\otimes X)\in L(G)$, because of formula~(\ref{equation: lambda invariance}). Then we see that 
+$\Psi^{-1}(1\otimes T_eG)\subset L(G)$ and $\Psi(L(G))\supset 1\otimes T_eG$. Now, if $D\in L(G)$, then 
+ $\Psi(D)=(\lambda(x)\otimes 1) \Psi(D)$, by equation~(\ref{equation: lambda invariance}). Then if 
+ $\Psi(D)=\sum_i f_i\otimes X_i$, with $\{X_i\}$ L.I, we see that $\lambda(x)f_i=f_i,\;\forall x\in G$ and $f_i\in k,\;\forall i$.\par 
+Finally, we observe that $\alpha\circ\Psi^{-1}(1\otimes X)=-X$, so $\alpha|_{L(G)}$ restricts to a isomorphism onto 
+$T_eG$. Now, equation $(*)$ follows from~(\ref{equation: rho invariance}).\qed
+
+\begin{dang}
+    \begin{lemma}
+        Suppose that $G$ is a connected linear algebraic group and $X$ is a algebraic variety. 
+        Suppose that $X$ is a $G-$homogeneous space, i.e., there exist morphism of algebraic varieties 
+        $G\times X\to X:(g,x)\mapsto g\cdot x$ satisfying for all $x\in X$ and all $g,h\in G$,
+        $h(gx)=(hg)x$ and $e\cdot x=x$. Then $X$ is irreducible and smooth.
+    \end{lemma}
+\end{dang}
+Proof: Fix $x\in X$, then the map $G\to X:g\mapsto g\cdot x$ is surjective and since $G$ is irreducible (for linear 
+algebraic groups, being connected is the same thing as being irreducible), we see that $X$ is irreducible. Furthermore, if we fix $g\in G$, the map 
+$X\to X:x\mapsto g\cdot x$ is an isomorphism and $\dim T_xX = \dim T_{g\cdot x}X$ and $x\in X$ is simple if and only if $g\cdot x$ is simple. 
+Since the set of simple points in $X$ is open dense (and thus nonempety), we see that all points of $X$ are simple, so $X$ is smooth.\qed
 
 
+\begin{dang}
+    \begin{corollary}
+        We have $\dim_k L(G)=\dim G$.
+    \end{corollary}
+\end{dang}
+Proof: There exists $g_0=e, g_1,\dots, g_m$ such that $G = \bigsqcup_{i=1}^m g_iG^0$, where $G^0$ is the irreducible component of the identity, 
+which is closed subgroup itself. Then we see that all irreducible components of $G$ have the same dimension and 
+$\dim G = \dim G^0$. Now, since $G^0\subset G$ is open irreducible, we have $T_eG = T_eG^0$ and 
+\begin{equation}
+    \dim G = \dim G^0 = \dim T_eG^0 = \dim T_eG \overset{\text{lemma~(\ref{lemma: Ad is a rational representation})}}{=} \dim_k L(G).
+\end{equation}
+\qed
+
+\begin{notation}
+    Let $H\subset G$ be a closed subgroup and $J= I_{H|G}\subset k[G]$. Then we define the Lie subalgebra 
+    \begin{equation}
+        \callD_{G,H} = \{D\in\callD_G: DJ\subset J\}.
+    \end{equation}
+    We have a natural map $\phi:\callD_{G,H}\to \callD_H$, becasue if $DJ\subset J$, then $D$ descends to 
+    a derivation on $k[G]/ J\cong k[H]$. We write 
+    \begin{equation}
+        \phi(D)(f+J) = Df + J.
+    \end{equation}
+\end{notation}
+Now, consider the inclusion $i:H\hookrightarrow G$. Its derivative $di_e:T_eH\to T_eG:D\mapsto D\circ i^*$ is injective. In fact, 
+since $H\subset G$ is closed, each map $f\in k[H]$ is the restriction of some map in $k[G]$ (because global maps are polynomials on affine varieties). 
+Now, it's immediate that $di_e(D) J = 0,\forall D\in T_eH$. Conversely, if $X\in T_eG,\; XJ = 0$, then we have an induced 
+derivation $\overline{X}\in\Der_k(k[G]/J, k_e)=T_eH$. But $\overline{X}\circ i^*(f)=Xf$ by definition. In fact, with the identification 
+$k[H]\cong k[G]/J$, we have $i^*:f\mapsto f+J$. This proves that 
+\begin{equation}
+    T_eH\cong di_e(T_eH) = \{X\in T_eG: XJ=0\}.
+\end{equation}
+\begin{dang}
+    \begin{lemma}
+        $\phi$ induces an isomorphism $\callD_{G,H}\cap L(G)\to L(H)$.
+    \end{lemma}
+\end{dang}
+Proof: Write 
+\begin{center}
+    \begin{tikzcd}
+        \callD_{G,H}\arrow[r,"\phi"]&\callD_H\arrow[r,"\alpha_H"]&T_eH \\ 
+        D\arrow[r,mapsto]&\overline{D}\arrow[r,mapsto]&{[}f\mapsto \overline{D}f(e) = Df(e){]}   
+    \end{tikzcd}
+\end{center}
+So $\alpha_H\circ \phi = \alpha_G|_{\callD_{G,H}}$, which is injective. Therefore $\phi$ is injective. Now remember the isomorphism 
+\begin{equation}
+    (A/J)\otimes (A/J) \cong A\otimes A/ (A\otimes J + J\otimes A),
+\end{equation}
+so $I(H\times H)= A\otimes J + J\otimes A$. Now we have 
+$\Psi^{-1}(1\otimes X)(J)\subset J$ for all $X\in di_e(T_eH)$. In fact, if $f\in J$, then $\mu^*(f)=\sum_if_i\otimes g_i\in I(H\times H)$, which implies that 
+for each $i$, $f_i\in J$ or $g_i\in J$. Therefore 
+\begin{equation}
+    \Psi^{-1}(1\otimes X)(f)=-\sum_i (Xg_i)f_i \in J.
+\end{equation}
+The followgin equation
+\begin{equation}
+    \begin{split}
+        \Psi^{-1}(1\otimes X)(i^*f)&=-\sum_i X(i^*g_i)i^*f_i\\
+        &=i^*(-\sum_i di_e(X)(g_i)f_i)
+    \end{split}
+\end{equation}
+is equivalent to the following identity 
+\begin{equation}
+    \phi\Psi^{-1}(1\otimes di_e(X))(f+J)=\Psi^{-1}(1\otimes di_e(X))(f)+J=\Psi^{-1}(1\otimes X)(f+J)
+\end{equation}
+if we identify the restriction with the projection $k[G]\to k[H]/J\cong k[H]$.
+Now we construct the following commutative diagram
+\begin{center}
+    \begin{tikzcd}
+        \callD_{G,H}\cap L(G)\arrow[rr,"\phi"]&&L(H)\\ 
+        1\otimes di_e(T_eH)\arrow[u,"\Psi^{-1}"]\arrow[rr,"\cong"]&&1\otimes T_eH\arrow[u,swap,"\Psi^{-1}"]
+    \end{tikzcd}
+\end{center}
+which proves that $\phi$ is surjective.\qed
+
+\begin{dang}
+    \begin{proposition}
+        A morphism of algebraic groups $\phi:G\to H$ induces a Lie algebra morphism 
+        $d\phi_e:T_eG\to T_eH$.
+    \end{proposition}
+\end{dang}
+Proof: We have factorization 
+\begin{equation}
+     G \overset{(\mathds{1}_G, \phi)}{\to} G\times H \overset{\sigma}{\to} H.
+\end{equation}
+Remember that the image of an algebraic group morphism is closed, so $(\mathds{1}_G, \phi)(G)\subset G\times H$ is closed. So it's sufficient to prove the claim 
+for embeddings $\phi:G \hookrightarrow H$ and projections $\sigma: G\times H\to H$. For the projection, the argument follows 
+\begin{equation}
+    d\sigma_e:T_e(G\times H)\cong T_eG\oplus T_eH\to T_eH 
+\end{equation}
+Here we use the isomorphism $\Der_k(A\otimes B, k_{(e,e)})\to \Der_k(A,k_e)\oplus \Der_k(B,k_e):D\mapsto (a\mapsto D(a\otimes1), b\mapsto D(1\otimes b))$ 
+with inverse $(D,D^\prime)\mapsto [a\otimes b\mapsto b\cdot Da + a\cdot D^\prime b]$. However, we have 
+$d\sigma_e(D) = D\circ\sigma^*$, but $\sigma^*(g) =1\otimes g$. Therefore $d\sigma_e(D)(g)=D(1\otimes g)$, which corresponds to 
+the projection $(D,D^\prime)\mapsto D^\prime$ under the isomorphism above. But the projection is a Lie algebra homomorphism.\par 
+Now, suppose that $\phi:G\to H$ is an isomorphism, then the Lie algebra isomomorphism $\callD_G\to\callD_H: D\mapsto (\phi^*)^{-1}\circ D\circ \phi^*$
+induces an isomorphism $L(G)\to L(H)$. This follows from the identify $L_g^*\circ \phi^* = \phi^*\circ L^*_{\phi(g)}$ and the definition 
+$\lambda(g)=L_g^*$. From this we construct a commutative diagram 
+\begin{center}
+    \begin{tikzcd}
+       L(G)\arrow[d,swap,"\alpha_G=\text{ev}_{e_G}\circ -"]\arrow[r] & L(H)\arrow[d,"\alpha_H = \text{ev}_{e_H}\circ -"]\\T_eG\arrow[r,"d\phi_e"] & T_eH
+     \end{tikzcd}
+\end{center}
+which proves that $d\phi_e$ is a Lie algebra isomorphism. Then we reduce the problem to the case that $\phi$ is the inclusion 
+$i:G\to H$ of a closed subgroup. In this case, we have the following formula
+\begin{equation}
+    i^*\circ\Psi^{-1}(1\otimes di_e(X)) = \Psi^{-1}(1\otimes X)\circ i^*.
+\end{equation}
+Here we used $\mu^*(i^*f) = \sum_i (i^*f_i)\otimes (i^*g_i)$. Therefore 
+\begin{equation}
+    i^*\circ \alpha_H^{-1}(di_e(X)) = \alpha_G^{-1}(X)\circ i^*
+\end{equation}
+for $X\in T_eG$. This proves that $di_e$ is a Lie algebra homomorphism. In fact, we have
+\begin{equation}
+    \begin{split}
+        i^*\circ \alpha_H^{-1}(di_e([X,Y])) &= \alpha_G^{-1}([X,Y])\circ i^*\\
+        &=[\alpha_G^{-1}(X),\alpha_G^{-1}(Y)]\circ i^*\\
+        &=\alpha_G^{-1}(X)\circ \alpha_G^{-1}(Y)\circ i^* - \alpha_G^{-1}(Y)\circ \alpha_G^{-1}(X)\circ i^*.
+    \end{split}
+\end{equation}
+However, we have 
+\begin{equation}
+    \begin{split}
+        \alpha_G^{-1}(X)\circ \alpha_G^{-1}(Y)\circ i^* &= \alpha_G^{-1}(X)\circ i^*\circ\alpha_H^{-1}(di_e(Y))\\
+        &=i^*\circ \alpha_H^{-1}(di_e(X))\circ\alpha_H^{-1}(di_e(Y)).
+    \end{split}
+\end{equation}
+Then we see that 
+\begin{equation}
+    \begin{split}
+        i^*\circ \alpha_H^{-1}(di_e([X,Y])) &= i^*\circ [\alpha_H^{-1}(di_e(X)),\alpha_H^{-1}(di_e(Y))]\\
+          &=i^*\circ \alpha_H^{-1}([di_e(X),di_e(Y)]).
+    \end{split}
+\end{equation}
+This yields the result, becasue if $D\in L(H)$ is such that $D(f)\in J=I_{G|H},\forall f\in k[H]$, then 
+$Df(e) = 0$, because $e\in G$. Therefore $\alpha_H(D)(f)=0,\;\forall f\in k[H]$ and $D=0$.\qed
+
+\begin{remark}
+    Let $A = k[G] =k[T_1,\dots, T_n]/I(G)$ and $D\in \callD_G$. Also, write $t_i = T_i + I(G)$. If $\lambda:A\to A$ is a algebra morphism 
+    commuting with $D$, then we have 
+    \begin{equation}
+        \begin{split}
+            D\circ \lambda(t^\alpha) &= \sum_{i=1}^n D\lambda(t_i)\lambda(t)^{\alpha-e_i}\\
+           &=\sum_{i=1}^n \lambda\circ D(t_i) \lambda(t^{\alpha-e_i})\\
+           &=\lambda\circ D(t^\alpha).
+        \end{split}
+    \end{equation} 
+    So, to check that $D$ is an element of $L(G)$, it's sufficient to check that $D\circ \lambda(x)(t_i) = \lambda(x)\circ D (t_i),\;\forall i=1,\dots,n$.
+    \begin{itemize}
+        \item[$\bullet\;G=(k,+)$] In this case, we have $k[G]=k[T]$ with $\lambda(a)T = T + a$, and 
+        \begin{equation}
+            \left\{\begin{aligned}
+                &\lambda(a)\circ(f(T)\frac{d}{dT})(T) = f(T+a)\\
+                &f(T)\frac{d}{dT}\circ \lambda(a)T = f(T) 
+            \end{aligned}\right.
+        \end{equation}
+        But $f(T+a)=f(T),\;\forall a \in k$ if and only if $f\in k$. Therefore $L(G)$ is one dimensional, generated by $\tfrac{d}{dT}$.
+        \item[$\bullet\;G=(k^*,\times)$] In this case we have $k[G]=k[T,T^{-1}]$ with $\lambda(a)T=aT$, and
+        \begin{equation}
+            \left\{\begin{aligned}
+                &\lambda(a)\circ(f(T)\frac{d}{dT})(T) = f(aT)\\
+                &f(T)\frac{d}{dT}\circ \lambda(a)T = af(T) 
+            \end{aligned}\right.
+        \end{equation}
+        So we see that $f\in kT$ and $L(G)$ is one dimensional, generated by $T\tfrac{d}{dT}$. 
+        \item[$\bullet\; G= GL_n(k)$] In this case $k[G] = k[T_{ij}:i,j=1,\dots,n ; D^{-1}]$. If $\{x_{ij}\}$ is a $n\times n-$matrix, define 
+        $X\in T_eGL_n$ by $f\mapsto \sum_{i,j}x_{ij}D_{ij}f(e)$. Since $\mu^*(T_{ij})=\sum_k T_{ik}\otimes T_{kj}$, we have 
+        \begin{equation}
+            \Psi^{-1}(1\otimes X)T_{ij} = -\sum_k T_{ik}X(T_{kj}) = -\sum_k T_{ik}x_{kj}.
+        \end{equation}
+        We will write $D_X = \Psi^{-1}(1\otimes X)\in L(G)$. The linear map $\{x_{ij}\}\mapsto D_X$ is injective and since 
+        $\dim GL_n = n^2$, we see that it's an isomorphism. So we have a linear isomorphism $\text{Mat}_n(k)\overset{\cong}{\to}L(G)$, which 
+        is also a Lie algebra isomorphism. Furthermore, we have 
+        \begin{equation}
+            \Psi^{-1}(1\otimes \Ad_g(X))T_{ij} = -\sum_k T_{ik}X(T_{kj}\circ \Int(g))
+        \end{equation}
+        while 
+        \begin{equation}
+        T_{kj}\circ \Int(g) = \sum_{l,m}g_{kl}(g^{-1})_{mj}T_{lm}
+        \end{equation}
+        which implies 
+        \begin{equation}
+            X(T_{kj}\circ\Int(x)) = \sum_{l,m}g_{kl}(g^{-1})_{mj}X_{lm} = (gXg^{-1})_{kj}.
+        \end{equation}
+        Then we see that $ \Psi^{-1}(1\otimes \Ad_g(X))T_{ij} = -\sum_k T_{ik}(gXg^{-1})_{kj}$. So the adjoint action on 
+        $\text{Mat}_n(k)$ is given by conjugation, i.e., $\Ad(g)X=gXg^{-1}$.
+        \item[$\bullet\;G=SL_n(k)$] In this case, the Lie algebra $\fr{g}\cong L(G)\cap\callD_{GL_n, SL_n}$. So we need to find the set of matrices 
+        $X$ such that $D_X\det \in (\det-1)$. But we have 
+        \begin{equation}
+            \begin{split}
+                D_X\det &= D_x \sum_{\sigma\in S_n}\text{sgn}(\sigma)T_{\sigma(1)1}\cdots T_{\sigma(n)n}\\
+                &=\sum_{\sigma\in S_n}\text{sgn}(\sigma)\sum_{i,l=1}^n T_{\sigma(1)1}\cdots(D_XT_{\sigma(i)i})\cdots T_{\sigma(n)n}\\
+                &=-\sum_{\sigma\in S_n}\text{sgn}(\sigma)\sum_{i,l=1}^nT_{\sigma(i)l}x_{li}\prod_{j\neq i}T_{\sigma(j)j}\\
+                &=-\sum_{i,l=1}^nx_{li}\sum_{\sigma\in S_n}T_{\sigma(i)l}\prod_{j\neq i}T_{\sigma(j)j}\\
+                &=-\sum_{i,l=1}^nx_{li}\delta_{il}\det(T_{ij})\\
+                &=-\text{Tr}(X)\det.
+            \end{split}
+        \end{equation}
+        Then we see that $D_X\det\in (\det-1)\iff \text{Tr}(X)=0$.
+    \end{itemize}
+\end{remark}
+Let $X$ be an algebraic variety, $A=k[X]$ its coordinate ring and $M$ be an $A-$module. Let $x\in X$ and define $M(x)=A/\fr{m}_xA$. 
+Then we have the isomorphisms
+\begin{equation}
+    T_xX = \Der_k(k[X],k_x) \cong \Hom_{k[X]}(\Omega_{k[X]|k},k_x)\cong \Hom_k(\Omega(x),k).
+\end{equation}
+If $\phi:X\to Y$ is a morphism of algebraic varieties, the coordinate map $\phi^*:k[Y]\to k[X]$ induces morpshisms 
+\begin{equation}
+    \left\{\begin{aligned}
+        &(\phi^*)_0=d\phi_x:\Der_k(k[X],k_x)\to \Der_k(k[Y],k_{\phi(x)}):D\mapsto D\circ \phi^*\\
+        &(\phi^*)^0:\Omega_Y\to \Omega_X:df\mapsto d\phi^*(f)
+    \end{aligned}\right.
+\end{equation}
+Since $\phi^*(M_{\phi(x)})\subset M_x$, we have 
+\begin{equation}
+    \overline{\phi}:\Omega_Y(\phi(x))\to \Omega_X(x):df+M_{\phi(x)}\Omega_Y\mapsto (\phi^*)^0(df)+M_x\Omega_X.
+\end{equation}
+Then we see that $\overline{\phi}$ is dual to the map $\Hom_k(\Omega_X(x),k)\overset{-\circ\overline{\phi}}{\to}\Hom_k(\Omega_Y(\phi(x)),k)$
+which identifies with $\Hom_{k[X]}(\Omega_X,k_x)\overset{-\circ (\phi^*)^0}{\to} \Hom_{k[Y]}(\Omega_Y,k_{\phi(x)})$.
+
+\begin{remark}
+    We have an isomorphism 
+    \begin{equation}
+        \Omega_{A\otimes B|R}\to (\Omega_{A|R}\otimes_R B) \oplus (A\otimes_R \Omega_{B|R}):d(a\otimes b)\mapsto (da\otimes b, a\otimes db).
+    \end{equation}
+    We see that the module $(\Omega_{A|R}\otimes_R B) \oplus (A\otimes_R \Omega_{B|R})$ is generated by 
+    $(da\otimes b, a\otimes db)$. In fact, we have $(da\otimes b, 0)= (1\otimes b)\cdot(da\otimes 1, a\otimes d1)$. 
+    \textcolor{red}{Maybe one can check that this module satisfies the universal property for the module of differentials of 
+    $A\otimes_R B$.}
+\end{remark}
+
+\begin{dang}
+    \begin{proposition}
+        We have $d\mu_e:\fr{g}\oplus\fr{g}\to \fr{g}:(X,Y)\mapsto X+Y$.
+    \end{proposition}
+\end{dang}
+Proof: We have $d(\mu^* f)=\sum df_i\otimes g_i + f_i\otimes dg_i$ with the isomorphism 
+$\Omega_{G\times G}\cong (\Omega_G\otimes A)\oplus(A\otimes \Omega_G)$. Now, since $f=\sum_i f_i(e)g_i = \sum_i g_i(e)f_i$, we have 
+\begin{equation}
+    \begin{split}
+        (\mu^*)^0(df) - df\otimes 1 - 1\otimes df=\sum_i df_i\otimes (g_i-g_i(e))+(f_i-f_i(e))\otimes dg_i\\
+        =\sum_i1\otimes(g_i - g_i(e))\cdot (df_i\otimes 1)+(f_i-f_i(e))\otimes 1 \cdot (1\otimes dg_i)\in \fr{m}_{(e,e)}\Omega_{G\times G}.
+    \end{split}
+\end{equation}
+Then we see that 
+\begin{equation}
+    \overline{\mu}(df)=df\otimes 1 + 1\otimes df\mod \fr{m}_{(e,e)}\Omega_{G\times G}.
+\end{equation}
+Remember that in $\Omega_G\otimes A$, we have 
+\begin{equation}
+    \begin{split}
+        df\otimes g &= df\otimes g(e)\mod\fr{m}_{(e,e)}\Omega_{G}\otimes A\\
+        &=g(e)df\otimes 1 \mod\fr{m}_{(e,e)}\Omega_G\otimes A.
+    \end{split}
+\end{equation}
+Therefore we have an isomorphism $(\Omega_G\otimes A)(e,e)\to \Omega_G(e):[df\otimes 1]\mapsto [df]$. We conclude that 
+\begin{equation}
+    \overline{\mu}:\Omega_G(e)\to \Omega_G(e)\oplus \Omega_G(e): u\mapsto (u,u)
+\end{equation}
+whose dual map is $d\mu_e:\fr{g}\oplus\fr{g}\to \fr{g}:(X,Y)\mapsto X+ Y$.\qed
+\section{New section}
