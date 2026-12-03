@@ -1018,10 +1018,10 @@ $Df(e) = 0$, because $e\in G$. Therefore $\alpha_H(D)(f)=0,\;\forall f\in k[H]$ 
         $X$ such that $D_X\det \in (\det-1)$. But we have 
         \begin{equation}
             \begin{split}
-                D_X\det &= D_x \sum_{\sigma\in S_n}\text{sgn}(\sigma)T_{\sigma(1)1}\cdots T_{\sigma(n)n}\\
+                D_X\det &= D_X \sum_{\sigma\in S_n}\text{sgn}(\sigma)T_{\sigma(1)1}\cdots T_{\sigma(n)n}\\
                 &=\sum_{\sigma\in S_n}\text{sgn}(\sigma)\sum_{i,l=1}^n T_{\sigma(1)1}\cdots(D_XT_{\sigma(i)i})\cdots T_{\sigma(n)n}\\
                 &=-\sum_{\sigma\in S_n}\text{sgn}(\sigma)\sum_{i,l=1}^nT_{\sigma(i)l}x_{li}\prod_{j\neq i}T_{\sigma(j)j}\\
-                &=-\sum_{i,l=1}^nx_{li}\sum_{\sigma\in S_n}T_{\sigma(i)l}\prod_{j\neq i}T_{\sigma(j)j}\\
+                &=-\sum_{i,l=1}^nx_{li}\sum_{\sigma\in S_n}\text{sgn}(\sigma)T_{\sigma(i)l}\prod_{j\neq i}T_{\sigma(j)j}\\
                 &=-\sum_{i,l=1}^nx_{li}\delta_{il}\det(T_{ij})\\
                 &=-\text{Tr}(X)\det.
             \end{split}
@@ -1030,7 +1030,12 @@ $Df(e) = 0$, because $e\in G$. Therefore $\alpha_H(D)(f)=0,\;\forall f\in k[H]$ 
     \end{itemize}
 \end{remark}
 Let $X$ be an algebraic variety, $A=k[X]$ its coordinate ring and $M$ be an $A-$module. Let $x\in X$ and define $M(x)=A/\fr{m}_xA$. 
-Then we have the isomorphisms
+Then we have an isomorphism $\Hom_A(M,k_x)\to \Hom_k(M(x),k):\varphi\mapsto [[m]\mapsto \varphi(m)]$. The inverse is given by composing 
+with the projection $\pi:M\to M(x)$, i.e., $\psi\mapsto \psi\circ \pi$. The composition is an $A-$module morphism because 
+\begin{equation}
+    \psi\circ \pi(f\cdot [m])=\psi\circ\pi(f(x)[m]) =f(x)\psi\circ \pi([m]) = f\cdot \psi\circ\pi([m]),
+\end{equation}
+where we used the fact that $(f-f(x))\cdot [m] = 0$, becasue $f-f(x)\in\fr{m}_x$. Then we have
 \begin{equation}
     T_xX = \Der_k(k[X],k_x) \cong \Hom_{k[X]}(\Omega_{k[X]|k},k_x)\cong \Hom_k(\Omega(x),k).
 \end{equation}
